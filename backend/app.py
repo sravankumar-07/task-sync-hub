@@ -403,16 +403,19 @@ def internal_error(error):
 # ============================================================
 
 if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', Config.PORT))
+    
     print("=" * 50)
     print("Task Sync Hub API Server")
     print("=" * 50)
-    print(f"Server running on: http://{Config.HOST}:{Config.PORT}")
+    print(f"Server running on: http://{Config.HOST}:{port}")
     print(f"Database: {Config.DB_NAME}")
     print(f"N8N Webhook: {Config.N8N_WEBHOOK_URL}")
     print("=" * 50)
     
     app.run(
         host=Config.HOST,
-        port=Config.PORT,
+        port=port,
         debug=Config.DEBUG
     )
