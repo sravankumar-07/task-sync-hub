@@ -1,0 +1,385 @@
+/* ============================================================
+   File: frontend/css/landing.css
+   Purpose: Styles for landing page and login page
+   What it does: Marketing page layout, hero section, features grid
+   ============================================================ */
+
+
+/* ===== NAVIGATION BAR ===== */
+.navbar {
+    background-color: white;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    color: var(--primary);
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navbar-links a {
+    color: var(--text-dark);
+    font-weight: var(--font-medium);
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: var(--primary);
+}
+
+
+/* ===== HERO SECTION ===== */
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 32px 80px;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: var(--font-size-large);
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-image {
+    margin-top: 48px;
+    height: 300px;
+    background-color: var(--background);
+    border-radius: var(--radius-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+
+/* ===== SUPPORTED PLATFORMS SECTION ===== */
+.platforms {
+    background-color: white;
+    padding: 64px 32px;
+    text-align: center;
+}
+
+.platforms h2 {
+    font-size: 32px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 48px;
+}
+
+.platform-logos {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+
+.platform-logo {
+    padding: 32px;
+    background-color: var(--background);
+    border-radius: var(--radius-card);
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    color: var(--primary);
+    transition: all 0.2s ease;
+}
+
+.platform-logo:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+/* ===== FEATURES SECTION ===== */
+.features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 32px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 48px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+}
+
+.feature-card {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 32px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+
+/* ===== HOW IT WORKS SECTION ===== */
+.how-it-works {
+    background-color: white;
+    padding: 80px 32px;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 32px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 48px;
+}
+
+.steps {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-number {
+    width: 64px;
+    height: 64px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: var(--font-bold);
+    margin: 0 auto 24px;
+}
+
+.step h3 {
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
+
+/* ===== CALL TO ACTION SECTION ===== */
+.cta {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 36px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.cta p {
+    font-size: var(--font-size-large);
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 32px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: var(--font-size-small);
+}
+
+
+/* ===== LOGIN PAGE STYLES ===== */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.login-left {
+    flex: 1;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+}
+
+.login-branding h1 {
+    font-size: 48px;
+    font-weight: var(--font-bold);
+    margin-bottom: 16px;
+}
+
+.login-branding p {
+    font-size: var(--font-size-large);
+    opacity: 0.9;
+}
+
+.login-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background-color: white;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form-container h2 {
+    font-size: 32px;
+    font-weight: var(--font-bold);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: var(--font-size-small);
+    color: var(--text-muted);
+}
+
+.login-footer a {
+    color: var(--primary);
+    font-weight: var(--font-medium);
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .platform-logos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .navbar-links {
+        gap: 16px;
+    }
+    
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .platform-logos {
+        grid-template-columns: 1fr;
+    }
+    
+    .steps {
+        grid-template-columns: 1fr;
+    }
+    
+    .login-container {
+        flex-direction: column;
+    }
+    
+    .login-left {
+        padding: 32px;
+    }
+    
+    .login-branding h1 {
+        font-size: 32px;
+    }
+}

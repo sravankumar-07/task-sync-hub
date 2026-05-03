@@ -1,0 +1,259 @@
+/* ============================================================
+   File: frontend/css/global.css
+   Purpose: Global CSS variables, resets, and utility classes
+   What it does: Defines design system tokens and base styles
+   ============================================================ */
+
+
+/* ===== CSS VARIABLES (DESIGN TOKENS) ===== */
+:root {
+    /* Colors - Primary Palette */
+    --primary: #1e40af;           /* Primary blue for main actions */
+    --accent: #3b82f6;            /* Accent blue for highlights */
+    --success: #16a34a;           /* Success green for positive states */
+    --error: #dc2626;             /* Error red for negative states */
+    --warning: #d97706;           /* Warning orange for caution states */
+    
+    /* Neutral Colors */
+    --background: #f9fafb;        /* Light gray background */
+    --border: #e5e7eb;            /* Border gray */
+    --text-dark: #111827;         /* Dark text for headings */
+    --text-muted: #6b7280;        /* Muted text for secondary content */
+    
+    /* Sidebar Colors */
+    --sidebar-bg: #1f2937;        /* Dark gray sidebar background */
+    --sidebar-text: #9ca3af;      /* Light gray sidebar text */
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 15px;
+    --font-size-small: 14px;
+    --font-size-large: 18px;
+    --font-medium: 500;
+    --font-bold: 600;
+    
+    /* Spacing */
+    --sidebar-width: 240px;
+    --navbar-height: 64px;
+    
+    /* Border Radius */
+    --radius-button: 8px;
+    --radius-card: 12px;
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ===== CSS RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text-dark);
+    background-color: var(--background);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ===== BUTTON COMPONENTS ===== */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 12px 24px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-button);
+    padding: 10px 22px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--error);
+    color: white;
+    border: none;
+    border-radius: var(--radius-button);
+    padding: 12px 24px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: var(--font-size-large);
+}
+
+.btn-full-width {
+    width: 100%;
+}
+
+
+/* ===== BADGE COMPONENTS ===== */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: var(--font-medium);
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background-color: var(--success);
+    color: white;
+}
+
+.badge-error {
+    background-color: var(--error);
+    color: white;
+}
+
+.badge-warning {
+    background-color: var(--warning);
+    color: white;
+}
+
+.badge-gray {
+    background-color: var(--border);
+    color: var(--text-muted);
+}
+
+
+/* ===== FORM COMPONENTS ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-medium);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-button);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    color: var(--text-dark);
+    background-color: white;
+    transition: border-color 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-select {
+    cursor: pointer;
+}
+
+
+/* ===== UTILITY CLASSES ===== */
+.text-small {
+    font-size: var(--font-size-small);
+}
+
+.text-large {
+    font-size: var(--font-size-large);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mt-4 { margin-top: 32px; }
+
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.mb-4 { margin-bottom: 32px; }
+
+.p-1 { padding: 8px; }
+.p-2 { padding: 16px; }
+.p-3 { padding: 24px; }
+.p-4 { padding: 32px; }

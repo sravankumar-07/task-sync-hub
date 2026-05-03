@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrations - Task Sync Hub</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== DASHBOARD LAYOUT ===== -->
+    <div class="dashboard-layout">
+        
+        <!-- ===== SIDEBAR NAVIGATION ===== -->
+        <aside class="sidebar">
+            <!-- Logo Section -->
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-text">Task Sync Hub</div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="create-task.html" class="sidebar-nav-item">
+                    <span class="sidebar-nav-icon">➕</span>
+                    <span>Create Task</span>
+                </a>
+                <a href="integrations.html" class="sidebar-nav-item active">
+                    <span class="sidebar-nav-icon">🔗</span>
+                    <span>Integrations</span>
+                </a>
+            </nav>
+            
+            <!-- User Section -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" id="user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <span class="sidebar-user-name" id="user-name">John Doe</span>
+                        <span class="sidebar-user-email" id="user-email">john@example.com</span>
+                    </div>
+                </div>
+                <a href="login.html" class="sidebar-logout">Logout</a>
+            </div>
+        </aside>
+        
+        <!-- ===== MAIN CONTENT AREA ===== -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <h1 class="top-navbar-title">Integrations</h1>
+                <div class="top-navbar-actions">
+                    <div class="top-navbar-icon">🔔</div>
+                    <div class="top-navbar-avatar" id="top-avatar">JD</div>
+                </div>
+            </div>
+            
+            <!-- Content Area - React component will render here -->
+            <div id="integrations-root"></div>
+        </main>
+    </div>
+    
+    <!-- ===== REACT AND BABEL CDN ===== -->
+    <!-- React 18 - Production Build -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone - For JSX transformation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Update User Info from localStorage -->
+    <script>
+        const userEmail = localStorage.getItem('userEmail') || 'john@example.com';
+        const userName = userEmail.split('@')[0];
+        const initials = userName.substring(0, 2).toUpperCase();
+        
+        document.getElementById('user-email').textContent = userEmail;
+        document.getElementById('user-name').textContent = userName;
+        document.getElementById('user-avatar').textContent = initials;
+        document.getElementById('top-avatar').textContent = initials;
+    </script>
+    
+    <!-- ===== INTEGRATIONS REACT COMPONENT ===== -->
+    <!-- type="text/babel" tells Babel to transform this JSX code -->
+    <script type="text/babel" src="js/integrations.js"></script>
+</body>
+</html>

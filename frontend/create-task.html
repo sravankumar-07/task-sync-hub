@@ -1,0 +1,99 @@
+<!-- ============================================================
+     File: frontend/create-task.html
+     Purpose: Create task page for Task Sync Hub
+     What it does: Container for React create task form component with sidebar navigation
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - Task Sync Hub</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- React 18 from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- ===== SIDEBAR NAVIGATION ===== -->
+        <aside class="sidebar">
+            <!-- Sidebar Logo -->
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-text">TaskSyncHub</div>
+            </div>
+
+            <!-- Sidebar Navigation Links -->
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="create-task.html" class="sidebar-nav-item active">
+                    <span class="sidebar-nav-icon">➕</span>
+                    <span>Create Task</span>
+                </a>
+                <a href="integrations.html" class="sidebar-nav-item">
+                    <span class="sidebar-nav-icon">🔗</span>
+                    <span>Integrations</span>
+                </a>
+            </nav>
+
+            <!-- Sidebar Footer with User Info -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" id="user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <span class="sidebar-user-name" id="user-name">John Doe</span>
+                        <span class="sidebar-user-email" id="user-email">john@example.com</span>
+                    </div>
+                </div>
+                <a href="login.html" class="sidebar-logout">Logout</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <h1 class="top-navbar-title">Create Task</h1>
+                <div class="top-navbar-actions">
+                    <div class="top-navbar-icon">🔔</div>
+                    <div class="top-navbar-avatar" id="top-avatar">JD</div>
+                </div>
+            </div>
+
+            <!-- React Component Mount Point -->
+            <!-- The CreateTask React component will render here -->
+            <div id="create-task-root"></div>
+        </main>
+    </div>
+
+    <!-- Update User Info from localStorage -->
+    <script>
+        // Get user email from localStorage (set during login)
+        const userEmail = localStorage.getItem('userEmail') || 'john@example.com';
+        const userName = userEmail.split('@')[0]; // Get name from email
+        const initials = userName.substring(0, 2).toUpperCase();
+        
+        // Update sidebar user info
+        document.getElementById('user-email').textContent = userEmail;
+        document.getElementById('user-name').textContent = userName;
+        document.getElementById('user-avatar').textContent = initials;
+        document.getElementById('top-avatar').textContent = initials;
+    </script>
+
+    <!-- Load React Create Task Component -->
+    <script type="text/babel" src="js/create-task.js"></script>
+</body>
+</html>
